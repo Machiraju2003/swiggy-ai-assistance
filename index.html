@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swiggy Companion - AI Food Discovery</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --text-muted: #9ca3af;
+            --bg-primary: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-secondary: #f1f5f9;
+            --border: #e2e8f0;
+            --border-light: #f1f5f9;
+            --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --radius: 8px;
+            --radius-lg: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        .main-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            max-width: 800px;
+            width: 100%;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        /* Header */
+        .header {
+            padding: 2rem 2rem 1rem;
+            border-bottom: 1px solid var(--border-light);
+            text-align: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--bg-secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .hero-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.5rem;
+            border-radius: var(--radius);
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            padding: 0 1rem;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 1rem 0.5rem;
+        }
+
+        .stat-number {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-top: 0.25rem;
+        }
+
+        /* Features */
+        .features {
+            padding: 2rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            border-radius: var(--radius);
+            transition: all 0.2s ease;
+        }
+
+        .feature-card:hover {
+            background: var(--bg-secondary);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .feature-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .feature-description {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        /* Navigation */
+        .navigation {
+            padding: 2rem;
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .nav-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            padding: 1.25rem;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.2s ease;
+            display: block;
+        }
+
+        .nav-card:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .nav-card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .nav-card-icon {
+            font-size: 1.25rem;
+        }
+
+        .nav-card-title {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .nav-card-description {
+            font-size: 0.8rem;
+            line-height: 1.4;
+            opacity: 0.8;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            padding: 1.5rem 2rem;
+            background: var(--bg-secondary);
+            text-align: center;
+        }
+
+        .quick-actions-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .quick-links {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .quick-link {
+            background: white;
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border: 1px solid var(--border);
+        }
+
+        .quick-link:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 1.5rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .footer-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .footer-text {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .tech-item {
+            background: var(--bg-secondary);
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius);
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .footer-bottom {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem 0.5rem;
+            }
+
+            .main-card {
+                margin: 0;
+            }
+
+            .header, .hero, .features, .navigation {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 200px;
+                justify-content: center;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.5rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .nav-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-actions {
+                padding: 1.5rem;
+            }
+
+            .tech-stack {
+                flex-direction: column;
+                gap: 0.25rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-number {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Smooth animations */
+        .main-card {
+            animation: slideUp 0.6s ease forwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-card">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <span class="logo-icon">🍽️</span>
+                <span class="logo-text">Swiggy Companion</span>
+            </div>
+            <div class="status-badge">
+                <div class="status-dot"></div>
+                <span>All Systems Online</span>
+            </div>
+        </div>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-badge">AI-Powered Food Discovery</div>
+            <h1 class="hero-title">Find Food You'll Love</h1>
+            <p class="hero-subtitle">
+                Discover restaurants and dishes tailored to your taste with intelligent recommendations
+            </p>
+            <div class="hero-actions">
+                <a href="onboarding.html" class="btn btn-primary">Get Started</a>
+                <a href="dashboard.html" class="btn btn-secondary">Dashboard</a>
+            </div>
+
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label">Restaurants</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">2K+</span>
+                    <span class="stat-label">Dishes</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">10K+</span>
+                    <span class="stat-label">Reviews</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">95%</span>
+                    <span class="stat-label">Satisfied</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="features">
+            <h2 class="section-title">Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">🤖</span>
+                    <h3 class="feature-title">AI Assistant</h3>
+                    <p class="feature-description">
+                        Chat for personalized food recommendations based on your preferences
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🎯</span>
+                    <h3 class="feature-title">Smart Suggestions</h3>
+                    <p class="feature-description">
+                        Advanced algorithms suggest dishes you'll love
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🏆</span>
+                    <h3 class="feature-title">Achievement System</h3>
+                    <p class="feature-description">
+                        Earn badges as you explore new cuisines and restaurants
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">📍</span>
+                    <h3 class="feature-title">Location-Based</h3>
+                    <p class="feature-description">
+                        Find the best local spots and hidden gems near you
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation -->
+        <section class="navigation">
+            <h2 class="section-title">Explore All Pages</h2>
+            <div class="nav-grid">
+                <a href="onboarding.html" class="nav-card">
+                    <div class="nav-card-header">
+                        <span class="nav-card-icon">👋</span>
+                        <span class="nav-card-title">Setup Profile</span>
+                    </div>
+                    <p class="nav-card-description">Configure preferences and dietary restrictions</p>
+                </a>
+
+                <a href="dashboard.html" class="nav-card">
+                    <div class="nav-card-header">
+                        <span class="nav-card-icon">🏠</span>
+                        <span class="nav-card-title">Dashboard</span>
+                    </div>
+                    <p class="nav-card-description">Personalized recommendations and search</p>
+                </a>
+
+                <a href="chat.html" class="nav-card">
+                    <div class="nav-card-header">
+                        <span class="nav-card-icon">💬</span>
+                        <span class="nav-card-title">AI Chat</span>
+                    </div>
+                    <p class="nav-card-description">Chat with AI for food suggestions</p>
+                </a>
+
+                <a href="restaurant-detail.html?id=1" class="nav-card">
+                    <div class="nav-card-header">
+                        <span class="nav-card-icon">🏪</span>
+                        <span class="nav-card-title">Restaurant Details</span>
+                    </div>
+                    <p class="nav-card-description">Detailed info with menu and reviews</p>
+                </a>
+
+                <a href="dish-detail.html?id=1" class="nav-card">
+                    <div class="nav-card-header">
+                        <span class="nav-card-icon">🍛</span>
+                        <span class="nav-card-title">Dish Information</span>
+                    </div>
+                    <p class="nav-card-description">Ingredients, nutrition, and similar items</p>
+                </a>
+
+                <a href="favorites.html" class="nav-card">
+                    <div class="nav-card-header">
+                        <span class="nav-card-icon">❤️</span>
+                        <span class="nav-card-title">Favorites</span>
+                    </div>
+                    <p class="nav-card-description">Manage saved restaurants and dishes</p>
+                </a>
+
+                <a href="profile.html" class="nav-card">
+                    <div class="nav-card-header">
+                        <span class="nav-card-icon">👤</span>
+                        <span class="nav-card-title">Profile & Badges</span>
+                    </div>
+                    <p class="nav-card-description">View achievements and preferences</p>
+                </a>
+
+                <a href="#" class="nav-card" onclick="showTechDemo()">
+                    <div class="nav-card-header">
+                        <span class="nav-card-icon">⚙️</span>
+                        <span class="nav-card-title">Technical Demo</span>
+                    </div>
+                    <p class="nav-card-description">Implementation details and features</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <h3 class="quick-actions-title">Quick Access</h3>
+            <div class="quick-links">
+                <a href="chat.html" class="quick-link">💬 Ask AI</a>
+                <a href="dashboard.html" class="quick-link">🔍 Search</a>
+                <a href="profile.html" class="quick-link">🏆 Badges</a>
+                <a href="favorites.html" class="quick-link">❤️ Favorites</a>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <h3 class="footer-title">Modern Web Technologies</h3>
+            <p class="footer-text">Clean, minimalist design with full functionality</p>
+            
+            <div class="tech-stack">
+                <span class="tech-item">HTML5</span>
+                <span class="tech-item">CSS3</span>
+                <span class="tech-item">JavaScript</span>
+                <span class="tech-item">Responsive</span>
+                <span class="tech-item">Local Storage</span>
+                <span class="tech-item">PWA Ready</span>
+            </div>
+
+            <div class="footer-bottom">
+                © 2024 Swiggy Companion - Minimalist Food Discovery
+            </div>
+        </div>
+    </div>
+
+    <script src="mock-data.js"></script>
+    <script>
+        function showTechDemo() {
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.5);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 1000;
+                padding: 2rem;
+            `;
+
+            modal.innerHTML = `
+                <div style="
+                    background: white;
+                    border-radius: 16px;
+                    padding: 2rem;
+                    max-width: 500px;
+                    max-height: 70vh;
+                    overflow-y: auto;
+                    font-family: 'Inter', sans-serif;
+                    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+                ">
+                    <h2 style="
+                        font-size: 1.25rem;
+                        font-weight: 600;
+                        margin-bottom: 1rem;
+                        color: #111827;
+                    ">Single Card Design</h2>
+                    <div style="
+                        color: #6b7280;
+                        line-height: 1.6;
+                        font-size: 0.875rem;
+                    ">
+                        <p><strong>Design Features:</strong></p>
+                        <p>• Everything contained in one centered card</p>
+                        <p>• Clean sections with subtle dividers</p>
+                        <p>• Compact grid layouts for efficiency</p>
+                        <p>• Consistent spacing and typography</p>
+                        <br>
+                        <p><strong>Interactive Elements:</strong></p>
+                        <p>• 8 fully functional pages</p>
+                        <p>• AI chat interface</p>
+                        <p>• Advanced filtering system</p>
+                        <p>• Achievement tracking</p>
+                        <p>• Local storage persistence</p>
+                        <br>
+                        <p><strong>Technologies Used:</strong></p>
+                        <p>• Pure HTML, CSS, JavaScript</p>
+                        <p>• CSS Grid for responsive layouts</p>
+                        <p>• Inter font for clean typography</p>
+                        <p>• Smooth animations and transitions</p>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" style="
+                        background: #2563eb;
+                        color: white;
+                        border: none;
+                        padding: 0.75rem 1.5rem;
+                        border-radius: 8px;
+                        font-weight: 500;
+                        cursor: pointer;
+                        margin-top: 1.5rem;
+                        transition: all 0.2s ease;
+                    ">
+                        Close
+                    </button>
+                </div>
+            `;
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) modal.remove();
+            });
+
+            document.body.appendChild(modal);
+        }
+
+        // Initialize application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize data
+            if (!localStorage.getItem('favorites')) {
+                localStorage.setItem('favorites', JSON.stringify({ 
+                    restaurants: [1], 
+                    dishes: [1, 3] 
+                }));
+            }
+
+            // Check onboarding status
+            const hasOnboarded = localStorage.getItem('userPreferences');
+            if (hasOnboarded) {
+                const primaryBtn = document.querySelector('.btn-primary');
+                if (primaryBtn) {
+                    primaryBtn.textContent = 'Continue';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

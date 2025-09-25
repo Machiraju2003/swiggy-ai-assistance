@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setup Your Profile - Swiggy Companion</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --primary: #063bd9;
+            --primary-light: #063bd9;
+            --success: #10b981;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --text-muted: #9ca3af;
+            --bg-primary: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-secondary: #f1f5f9;
+            --bg-tertiary: #e2e8f0;
+            --border: #e2e8f0;
+            --border-light: #f1f5f9;
+            --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --radius: 12px;
+            --radius-lg: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 450px 350px;
+            gap: 2rem;
+            height: calc(100vh - 4rem);
+            animation: slideUp 0.6s ease forwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Main Setup Card */
+        .main-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Header */
+        .header {
+            padding: 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.2);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .progress-fill {
+            background: white;
+            height: 100%;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 4px;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .step-info {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+        }
+
+        /* Content */
+        .content {
+            padding: 2.5rem;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .step {
+            display: none;
+            animation: fadeInSlide 0.4s ease forwards;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        @keyframes fadeInSlide {
+            from { 
+                opacity: 0; 
+                transform: translateX(20px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateX(0); 
+            }
+        }
+
+        .step-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .step-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+
+        /* Welcome Step */
+        .welcome-content {
+            text-align: center;
+        }
+
+        .welcome-icon {
+            font-size: 4rem;
+            margin-bottom: 2rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .location-card {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .location-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .location-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .location-title {
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .location-description {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .location-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .location-btn {
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius);
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .location-btn.primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .location-btn.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+        }
+
+        .location-btn.secondary {
+            background: white;
+            color: var(--text-primary);
+            border: 2px solid var(--border);
+        }
+
+        .location-btn.secondary:hover {
+            background: var(--bg-secondary);
+            border-color: var(--primary);
+        }
+
+        .location-status {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-top: 0.75rem;
+            font-weight: 500;
+        }
+
+        /* Cuisine Grid */
+        .cuisine-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .cuisine-card {
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cuisine-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cuisine-card:hover::before {
+            left: 100%;
+        }
+
+        .cuisine-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.15);
+        }
+
+        .cuisine-card.selected {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+        }
+
+        .cuisine-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .cuisine-name {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        /* Dietary Options */
+        .dietary-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .dietary-chip {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 600;
+            background: white;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .dietary-chip:hover {
+            border-color: var(--primary);
+            background: var(--bg-secondary);
+            transform: translateY(-2px);
+        }
+
+        .dietary-chip.selected {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        /* Sliders */
+        .slider-container {
+            margin-bottom: 2rem;
+        }
+
+        .slider-label {
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+        }
+
+        .slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: var(--bg-secondary);
+            outline: none;
+            -webkit-appearance: none;
+            margin-bottom: 1rem;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+            transition: transform 0.2s ease;
+        }
+
+        .slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .slider::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .budget-display {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+            border-radius: var(--radius);
+            padding: 1rem;
+            text-align: center;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 1rem;
+            font-size: 1.25rem;
+            border: 2px solid var(--border);
+        }
+
+        /* Skip Button */
+        .skip-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 1.5rem;
+            align-self: center;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .skip-btn:hover {
+            color: var(--text-primary);
+        }
+
+        /* Navigation */
+        .navigation {
+            padding: 2rem;
+            background: var(--bg-secondary);
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: var(--radius);
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            font-size: 1rem;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--text-primary);
+            border: 2px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-tertiary);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* Profile Summary Sidebar */
+        .profile-sidebar {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .sidebar-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-subtitle {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+
+        .sidebar-content {
+            padding: 1.5rem;
+            height: calc(100% - 120px);
+            overflow-y: auto;
+        }
+
+        .profile-example {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .profile-avatar {
+            width: 3rem;
+            height: 3rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .profile-name {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text-primary);
+        }
+
+        .profile-status {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem 0.5rem;
+            background: white;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+
+        .stat-value {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .profile-preferences {
+            margin-bottom: 1.5rem;
+        }
+
+        .pref-item {
+            margin-bottom: 1rem;
+        }
+
+        .pref-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .pref-value {
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .pref-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .pref-chip {
+            background: white;
+            color: var(--text-primary);
+            padding: 0.4rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            border: 1px solid var(--border);
+            font-weight: 600;
+        }
+
+        .profile-achievements {
+            border-top: 1px solid var(--border-light);
+            padding-top: 1rem;
+        }
+
+        .achievement-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.75rem;
+        }
+
+        .achievement-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .achievement-item {
+            font-size: 0.8rem;
+            color: var(--text-primary);
+            padding: 0.5rem;
+            background: white;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            font-weight: 500;
+        }
+
+        /* Progress Sidebar */
+        .progress-sidebar {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+
+        .progress-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #0b2ef5 0%, #063bd9 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .progress-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-subtitle {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+
+        .your-progress {
+            padding: 1.5rem;
+            height: calc(100% - 120px);
+            overflow-y: auto;
+        }
+
+        .summary-item {
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+
+        .summary-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.75rem;
+        }
+
+        .summary-value {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .summary-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .summary-chip {
+            background: white;
+            color: var(--text-primary);
+            padding: 0.4rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            border: 1px solid var(--border);
+            font-weight: 600;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .container {
+                grid-template-columns: 1fr 400px;
+                gap: 1.5rem;
+            }
+            
+            .progress-sidebar {
+                display: none;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                height: auto;
+                min-height: calc(100vh - 2rem);
+            }
+            
+            .profile-sidebar,
+            .progress-sidebar {
+                display: none;
+            }
+            
+            body {
+                padding: 1rem;
+            }
+            
+            .cuisine-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+            
+            .dietary-options {
+                gap: 0.75rem;
+            }
+            
+            .navigation {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .step-title {
+                font-size: 1.5rem;
+            }
+            
+            .step-subtitle {
+                font-size: 1rem;
+            }
+            
+            .cuisine-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Main Setup Card -->
+        <div class="main-card">
+            <!-- Header -->
+            <div class="header">
+                <div class="logo">
+                    🍽️ Setup Your Profile
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="step-info" id="stepInfo">Step 1 of 4</div>
+            </div>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Step 1: Welcome -->
+                <div class="step active" id="step1">
+                    <div class="welcome-content">
+                        <div class="welcome-icon">🎉</div>
+                        <div class="step-title">Welcome to Swiggy Companion!</div>
+                        <div class="step-subtitle">Let's set up your taste profile for personalized recommendations</div>
+
+                        <div class="location-card">
+                            <div class="location-icon">📍</div>
+                            <div class="location-title">Enable Location</div>
+                            <div class="location-description">
+                                We'll use your location to find nearby restaurants and track exploration progress
+                            </div>
+                            <div class="location-actions">
+                                <button class="location-btn primary" id="locationBtn" onclick="enableLocation()">
+                                    Allow Location Access
+                                </button>
+                                <button class="location-btn secondary" onclick="skipLocation()">
+                                    Skip for Now
+                                </button>
+                                <div class="location-status" id="locationStatus">Location not enabled</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Cuisines -->
+                <div class="step" id="step2">
+                    <div class="step-title">Choose Your Favorites</div>
+                    <div class="step-subtitle">Select cuisines you enjoy - we'll recommend similar options</div>
+
+                    <div class="cuisine-grid">
+                        <div class="cuisine-card" data-cuisine="North Indian">
+                            <span class="cuisine-icon">🍛</span>
+                            <div class="cuisine-name">North Indian</div>
+                        </div>
+                        <div class="cuisine-card" data-cuisine="South Indian">
+                            <span class="cuisine-icon">🥘</span>
+                            <div class="cuisine-name">South Indian</div>
+                        </div>
+                        <div class="cuisine-card" data-cuisine="Chinese">
+                            <span class="cuisine-icon">🥡</span>
+                            <div class="cuisine-name">Chinese</div>
+                        </div>
+                        <div class="cuisine-card" data-cuisine="Italian">
+                            <span class="cuisine-icon">🍝</span>
+                            <div class="cuisine-name">Italian</div>
+                        </div>
+                        <div class="cuisine-card" data-cuisine="Continental">
+                            <span class="cuisine-icon">🍽️</span>
+                            <div class="cuisine-name">Continental</div>
+                        </div>
+                        <div class="cuisine-card" data-cuisine="Desserts">
+                            <span class="cuisine-icon">🍰</span>
+                            <div class="cuisine-name">Desserts</div>
+                        </div>
+                    </div>
+
+                    <button class="skip-btn" onclick="skipCurrentStep()">Skip this step</button>
+                </div>
+
+                <!-- Step 3: Dietary -->
+                <div class="step" id="step3">
+                    <div class="step-title">Dietary Preferences</div>
+                    <div class="step-subtitle">Help us filter options that match your dietary needs</div>
+
+                    <div class="dietary-options">
+                        <div class="dietary-chip" data-dietary="Vegetarian">🥗 Vegetarian</div>
+                        <div class="dietary-chip" data-dietary="Vegan">🌱 Vegan</div>
+                        <div class="dietary-chip" data-dietary="Non-Vegetarian">🍖 Non-Veg</div>
+                        <div class="dietary-chip" data-dietary="Gluten-Free">🌾 Gluten-Free</div>
+                        <div class="dietary-chip" data-dietary="Dairy-Free">🥛 Dairy-Free</div>
+                        <div class="dietary-chip" data-dietary="Keto">🥑 Keto</div>
+                    </div>
+
+                    <button class="skip-btn" onclick="skipCurrentStep()">Skip this step</button>
+                </div>
+
+                <!-- Step 4: Taste Profile -->
+                <div class="step" id="step4">
+                    <div class="step-title">Taste Preferences</div>
+                    <div class="step-subtitle">Help us understand your taste preferences better</div>
+
+                    <div class="slider-container">
+                        <div class="slider-label">Spice Level Preference</div>
+                        <input type="range" min="0" max="5" value="3" class="slider" id="spiceSlider">
+                        <div class="slider-labels">
+                            <span>Mild</span>
+                            <span>Medium</span>
+                            <span>Hot</span>
+                        </div>
+                    </div>
+
+                    <div class="slider-container">
+                        <div class="slider-label">Typical Budget Per Meal</div>
+                        <input type="range" min="50" max="1000" value="300" class="slider" id="budgetSlider">
+                        <div class="budget-display" id="budgetDisplay">₹300</div>
+                    </div>
+
+                    <button class="skip-btn" onclick="skipCurrentStep()">Use defaults</button>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="navigation">
+                <button class="btn btn-secondary" id="backBtn" onclick="goBack()" style="display: none;">
+                    ← Back
+                </button>
+                <button class="btn btn-primary" id="continueBtn" onclick="goNext()">
+                    Continue →
+                </button>
+            </div>
+        </div>
+
+        <!-- Profile Summary Sidebar -->
+        <div class="profile-sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title">Profile Summary</div>
+                <div class="sidebar-subtitle">See how others use Swiggy</div>
+            </div>
+            
+            <div class="sidebar-content">
+                <div class="profile-example">
+                    <div class="profile-header">
+                        <div class="profile-avatar">AC</div>
+                        <div class="profile-info">
+                            <div class="profile-name">Alex Chen</div>
+                            <div class="profile-status">Food Explorer • Level 3</div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">127</div>
+                            <div class="stat-label">Restaurants</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">8</div>
+                            <div class="stat-label">Badges</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">342</div>
+                            <div class="stat-label">Dishes</div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-preferences">
+                        <div class="pref-item">
+                            <div class="pref-label">Location</div>
+                            <div class="pref-value">Koramangala, Bangalore</div>
+                        </div>
+                        <div class="pref-item">
+                            <div class="pref-label">Favorite Cuisines</div>
+                            <div class="pref-chips">
+                                <span class="pref-chip">North Indian</span>
+                                <span class="pref-chip">Italian</span>
+                                <span class="pref-chip">Chinese</span>
+                            </div>
+                        </div>
+                        <div class="pref-item">
+                            <div class="pref-label">Dietary</div>
+                            <div class="pref-chips">
+                                <span class="pref-chip">Vegetarian</span>
+                            </div>
+                        </div>
+                        <div class="pref-item">
+                            <div class="pref-label">Preferences</div>
+                            <div class="pref-value">Medium Spice • ₹400 Budget</div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-achievements">
+                        <div class="achievement-title">Recent Badges</div>
+                        <div class="achievement-list">
+                            <div class="achievement-item">🍕 Pizza Lover</div>
+                            <div class="achievement-item">🌶️ Spice Explorer</div>
+                            <div class="achievement-item">📍 Area Expert</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Your Progress Sidebar -->
+        <div class="progress-sidebar">
+            <div class="progress-header">
+                <div class="progress-title">Your Progress</div>
+                <div class="progress-subtitle">Track your setup completion</div>
+            </div>
+            
+            <div class="your-progress">
+                <div class="summary-item">
+                    <div class="summary-label">Location</div>
+                    <div class="summary-value" id="summaryLocation">Not enabled</div>
+                </div>
+                
+                <div class="summary-item">
+                    <div class="summary-label">Cuisines</div>
+                    <div class="summary-chips" id="summaryCuisines">
+                        <span class="summary-value">Choose your favorites</span>
+                    </div>
+                </div>
+                
+                <div class="summary-item">
+                    <div class="summary-label">Dietary</div>
+                    <div class="summary-chips" id="summaryDietary">
+                        <span class="summary-value">No restrictions</span>
+                    </div>
+                </div>
+                
+                <div class="summary-item">
+                    <div class="summary-label">Preferences</div>
+                    <div class="summary-value">
+                        <span id="summarySpice">Medium spice</span> • 
+                        <span id="summaryBudget">₹300 budget</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 4;
+        let selectedCuisines = [];
+        let selectedDietary = [];
+        let spiceLevel = 3;
+        let budget = 300;
+        let locationPreference = {
+            enabled: false,
+            label: 'Not enabled'
+        };
+
+        const spiceLabels = ['No Spice', 'Mild', 'Mild+', 'Medium', 'Medium+', 'Hot'];
+
+        function updateProgress() {
+            const progressPercent = (currentStep / totalSteps) * 100;
+            document.getElementById('progressFill').style.width = progressPercent + '%';
+            document.getElementById('stepInfo').textContent = `Step ${currentStep} of ${totalSteps}`;
+            updateSummary();
+        }
+
+        function updateSummary() {
+            // Location
+            document.getElementById('summaryLocation').textContent = locationPreference.label;
+
+            // Cuisines
+            const cuisinesEl = document.getElementById('summaryCuisines');
+            if (selectedCuisines.length > 0) {
+                cuisinesEl.innerHTML = selectedCuisines.map(cuisine => 
+                    `<span class="summary-chip">${cuisine}</span>`
+                ).join('');
+            } else {
+                cuisinesEl.innerHTML = '<span class="summary-value">Choose your favorites</span>';
+            }
+
+            // Dietary
+            const dietaryEl = document.getElementById('summaryDietary');
+            if (selectedDietary.length > 0) {
+                dietaryEl.innerHTML = selectedDietary.map(dietary => 
+                    `<span class="summary-chip">${dietary}</span>`
+                ).join('');
+            } else {
+                dietaryEl.innerHTML = '<span class="summary-value">No restrictions</span>';
+            }
+
+            // Preferences
+            const spiceLabel = spiceLabels[spiceLevel] || 'Medium';
+            document.getElementById('summarySpice').textContent = spiceLabel + ' spice';
+            document.getElementById('summaryBudget').textContent = `₹${budget} budget`;
+        }
+
+        function showStep(step) {
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById('step' + step).classList.add('active');
+
+            document.getElementById('backBtn').style.display = step > 1 ? 'block' : 'none';
+
+            const continueBtn = document.getElementById('continueBtn');
+            continueBtn.innerHTML = step === totalSteps ? 'Complete Setup 🎉' : 'Continue →';
+
+            updateProgress();
+        }
+
+        function goNext() {
+            if (currentStep < totalSteps) {
+                currentStep++;
+                showStep(currentStep);
+            } else {
+                savePreferences();
+                // Add completion animation
+                document.querySelector('.main-card').style.transform = 'scale(0.95)';
+                document.querySelector('.main-card').style.opacity = '0.5';
+                setTimeout(() => {
+                   
+                    window.location.href = 'dashboard.html';
+                }, 300);
+            }
+        }
+
+        function goBack() {
+            if (currentStep > 1) {
+                currentStep--;
+                showStep(currentStep);
+            }
+        }
+
+        function skipCurrentStep() {
+            if (currentStep === 2) {
+                selectedCuisines = [];
+                document.querySelectorAll('.cuisine-card.selected').forEach(card => {
+                    card.classList.remove('selected');
+                });
+            } else if (currentStep === 3) {
+                selectedDietary = [];
+                document.querySelectorAll('.dietary-chip.selected').forEach(chip => {
+                    chip.classList.remove('selected');
+                });
+            }
+            goNext();
+        }
+
+        function skipLocation() {
+            locationPreference = {
+                enabled: false,
+                label: 'Will set later'
+            };
+            document.getElementById('locationStatus').textContent = 'Skipped for now';
+            updateSummary();
+            goNext();
+        }
+
+        function enableLocation() {
+            const statusEl = document.getElementById('locationStatus');
+            const button = document.getElementById('locationBtn');
+
+            statusEl.textContent = 'Getting your location...';
+            button.disabled = true;
+            button.innerHTML = '🔄 Getting Location...';
+
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        locationPreference = {
+                            enabled: true,
+                            label: 'Location enabled ✓',
+                            coordinates: {
+                                lat: position.coords.latitude,
+                                lng: position.coords.longitude
+                            }
+                        };
+                        statusEl.textContent = '✓ Location enabled successfully';
+                        statusEl.style.color = 'var(--success)';
+                        button.innerHTML = '✓ Location Enabled';
+                        button.style.background = 'var(--success)';
+                        updateSummary();
+                    },
+                    () => {
+                        statusEl.textContent = '❌ Permission denied';
+                        statusEl.style.color = '#ef4444';
+                        button.disabled = false;
+                        button.innerHTML = 'Try Again';
+                    }
+                );
+            } else {
+                statusEl.textContent = '❌ Location not available';
+                statusEl.style.color = '#ef4444';
+                button.disabled = false;
+                button.innerHTML = 'Not Available';
+            }
+        }
+
+        function savePreferences() {
+            const preferences = {
+                cuisines: selectedCuisines,
+                dietary: selectedDietary,
+                spiceLevel: spiceLevel,
+                budget: budget,
+                location: locationPreference,
+                onboardingCompleted: true,
+                completedAt: new Date().toISOString()
+            };
+
+            // Since we can't use localStorage in artifacts, we'll just log it
+            console.log('User preferences saved:', preferences);
+        }
+
+        // Event listeners
+        document.querySelectorAll('.cuisine-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const cuisine = this.dataset.cuisine;
+
+                if (this.classList.contains('selected')) {
+                    this.classList.remove('selected');
+                    selectedCuisines = selectedCuisines.filter(c => c !== cuisine);
+                } else {
+                    this.classList.add('selected');
+                    selectedCuisines.push(cuisine);
+                }
+
+                updateSummary();
+            });
+        });
+
+        document.querySelectorAll('.dietary-chip').forEach(chip => {
+            chip.addEventListener('click', function() {
+                const dietary = this.dataset.dietary;
+
+                if (this.classList.contains('selected')) {
+                    this.classList.remove('selected');
+                    selectedDietary = selectedDietary.filter(d => d !== dietary);
+                } else {
+                    this.classList.add('selected');
+                    selectedDietary.push(dietary);
+                }
+
+                updateSummary();
+            });
+        });
+
+        document.getElementById('spiceSlider').addEventListener('input', function() {
+            spiceLevel = parseInt(this.value);
+            updateSummary();
+        });
+
+        document.getElementById('budgetSlider').addEventListener('input', function() {
+            budget = parseInt(this.value);
+            document.getElementById('budgetDisplay').textContent = '₹' + budget;
+            updateSummary();
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateProgress();
+            
+            // Add some initial animation
+            setTimeout(() => {
+                document.querySelector('.container').style.animation = 'none';
+            }, 600);
+        });
+
+        // Add keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' || e.key === 'Enter') {
+                if (!e.target.closest('.slider')) {
+                    goNext();
+                }
+            } else if (e.key === 'ArrowLeft') {
+                goBack();
+            }
+        });
+    </script>
+</body>
+</html>
